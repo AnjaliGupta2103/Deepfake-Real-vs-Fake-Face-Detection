@@ -1,0 +1,21 @@
+
+Deepfake Detection Project Description
+This project presents a comprehensive deepfake detection system using a multi-faceted approach, combining deep learning techniques with traditional image processing methods. The system is designed to analyze video content and distinguish between genuine ("real") and synthetically generated ("deepfake") videos.
+
+The project employs two distinct but complementary approaches:
+
+1.Deep Learning-Based Video Analysis: This is the core of the system, utilizing a powerful pre-trained convolutional neural network (CNN) architecture, EfficientNetB7, as a feature extractor.
+
+Video Processing Pipeline: The system processes video files by first extracting a specified number of frames (20 frames per video) at regular intervals. These frames are then resized and normalized.
+
+Training: The model is trained using a cross-entropy loss function over a number of epochs (20 epochs), with checkpoints saved every two epochs to preserve progress.
+
+2.Advanced Image Processing and Feature Engineering: The project also explores a more traditional approach by analyzing individual video frames for tell-tale signs of manipulation.
+
+Face Detection: The system uses a two-pronged strategy for face detection, first attempting to use the highly efficient MTCNN (Multi-task Cascaded Convolutional Networks) framework. If MTCNN fails to detect a face, the system falls back to the more robust InsightFace library.
+
+Feature Analysis: The project incorporates methods to analyze specific features like face proportions and blink consistency, which are often altered or inconsistent in deepfake videos. It also generates combined heatmaps based on residual and frequency analysis to pinpoint areas of manipulation.
+
+Following is the link of the dataset that has been used in the project:
+
+https://www.kaggle.com/datasets/greatgamedota/faceforensics
